@@ -1,0 +1,85 @@
+:root {
+  --primary-color: #6a1b9a; /* Warna ungu utama */
+  --secondary-color: #e91e63; /* Warna aksen pink */
+  --text-dark: #2c3e50;
+  --text-light: #ecf0f1;
+  --bg-dark: #292c35;
+  --bg-light: #ffffff;
+  --border-color: #e0e0e0;
+  --border-dark: #444;
+  --shadow-light: rgba(0, 0, 0, 0.1);
+  --shadow-dark: rgba(0, 0, 0, 0.4);
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.navbar {
+  padding: 1rem 2rem;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 4px var(--shadow-light);
+  transition: all 0.3s ease;
+}
+
+.navbar.dark-mode {
+  background-color: var(--bg-dark);
+  border-bottom-color: var(--border-dark);
+  color: var(--text-light);
+  box-shadow: 0 2px 8px var(--shadow-dark);
+}
+
+.checkbox {
+  opacity: 0;
+  position: absolute;
+}
+
+.label {
+  width: 44px; /* Lebar yang lebih proporsional */
+  height: 22px; /* Tinggi yang lebih proporsional */
+  background-color: #b0bec5; /* Warna abu-abu netral */
+  display: flex;
+  border-radius: 50px;
+  align-items: center;
+  padding: 3px;
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.checkbox:checked + .label {
+  background-color: var(--primary-color);
+}
+
+.ball {
+  width: 18px; /* Ukuran bola yang lebih besar */
+  height: 18px;
+  background-color: white;
+  position: absolute;
+  left: 3px;
+  border-radius: 50%;
+  transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55), background-color 0.3s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.checkbox:checked + .label .ball {
+  transform: translateX(22px);
+}
+
+.fa-moon {
+  color: #fff;
+  margin-left: auto;
+  font-size: 14px;
+}
+
+.fa-sun {
+  color: #fdd835;
+  font-size: 14px;
+  margin-right: auto;
+}
